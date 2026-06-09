@@ -34,7 +34,7 @@ export function Sidebar({ activeModuleId, onSelectModule }: SidebarProps) {
             >
               <span>{module.label}</span>
               <span className="text-xs font-medium text-gray-500">
-                {isAvailable ? "MVP" : "預留"}
+                {isAvailable ? "啟用中" : "未啟用"}
               </span>
             </button>
           );

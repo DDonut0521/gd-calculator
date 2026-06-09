@@ -20,17 +20,17 @@ export const appModules: AppModuleDefinition[] = [
   },
   {
     id: "green-material",
-    label: "綠建材",
+    label: "綠建材使用率計算",
     status: "planned",
   },
   {
     id: "lpd",
-    label: "LPD",
+    label: "LPD計算",
     status: "planned",
   },
   {
     id: "voc",
-    label: "VOC",
+    label: "VOC計算",
     status: "planned",
   },
 ];
