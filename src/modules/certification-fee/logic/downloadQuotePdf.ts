@@ -91,15 +91,24 @@ export async function downloadQuotePdf(
   const printableHeight = pageHeight - margins.top - margins.bottom;
   const mmPerCanvasPixel = printableWidth / canvas.width;
   const renderedHeight = canvas.height * mmPerCanvasPixel;
+  const singlePageOverflowTolerance = 1.12;
 
-  if (renderedHeight <= printableHeight) {
+  if (renderedHeight <= printableHeight * singlePageOverflowTolerance) {
+    const fitScale = Math.min(
+      printableWidth / canvas.width,
+      printableHeight / canvas.height,
+    );
+    const renderedWidth = canvas.width * fitScale;
+    const fittedHeight = canvas.height * fitScale;
+    const x = margins.left + (printableWidth - renderedWidth) / 2;
+
     pdf.addImage(
       imageData,
       "PNG",
-      margins.left,
+      x,
       margins.top,
-      printableWidth,
-      renderedHeight,
+      renderedWidth,
+      fittedHeight,
     );
   } else {
     const pageCanvasHeight = Math.floor(printableHeight / mmPerCanvasPixel);

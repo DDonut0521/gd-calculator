@@ -1,5 +1,6 @@
 import { formatCurrency, formatQuantity } from "../../../lib/formatters";
 import { projectTypeOptions } from "../data/certificationFeeRules";
+import { airQualityMonitorNotice } from "../data/certificationFeeRemarks";
 import type {
   CertificationFeeInput,
   CertificationFeeResult,
@@ -111,15 +112,16 @@ export function CertificationFeeQuote({
 
       <img
         alt=""
-        className="absolute bottom-24 right-8 h-auto w-[170px]"
+        className="absolute bottom-20 right-8 h-auto w-[150px]"
         src={quoteStampImageSrc}
       />
 
-      <div className="absolute bottom-7 left-6 right-6 border-t border-gray-300 pt-3 text-center text-xs leading-snug text-gray-600">
+      <div className="absolute bottom-5 left-6 right-6 border-t border-gray-300 pt-2 text-center text-[10px] leading-tight text-gray-600">
         <p className="font-semibold text-gray-800">全球綠認證機構 GGCb</p>
         <p>www.gdcertified.com</p>
-        <p>本報價單僅供 GD綠裝修認證費用預估參考，</p>
-        <p>實際費用依正式申請資料與現場狀況為準。</p>
+        <p className="whitespace-nowrap">
+          本報價單僅供 GD綠裝修認證費用預估參考，實際費用依正式申請資料與現場狀況為準。
+        </p>
       </div>
     </div>
   );
@@ -132,30 +134,39 @@ interface QuoteFieldProps {
 }
 
 function QuoteField({ emphasized = false, label, value }: QuoteFieldProps) {
+  if (emphasized) {
+    return (
+      <div className="col-span-3 box-border flex h-[120px] flex-col justify-center overflow-hidden rounded-md border border-emerald-700 bg-emerald-50 [padding:18px_24px]">
+        <p className="text-[14px] font-medium leading-[1.2] text-emerald-900 [margin:0_0_8px_0]">
+          {label}
+        </p>
+        <p className="block max-w-full whitespace-nowrap text-[48px] font-bold leading-[1] tracking-normal text-emerald-900 [margin:0] [padding:0]">
+          {value}
+        </p>
+      </div>
+    );
+  }
+
+  const valueClassName = getQuoteFieldValueClassName(value);
+
   return (
-    <div
-      className={`rounded-md border p-3 ${
-        emphasized
-          ? "col-span-3 border-emerald-700 bg-emerald-50"
-          : "border-gray-300 bg-white"
-      }`}
-    >
+    <div className="flex min-h-[100px] flex-col justify-center overflow-hidden rounded-md border border-gray-300 bg-white p-3">
       <p
-        className={`font-medium ${
+        className={`shrink-0 font-medium leading-tight ${
           emphasized ? "text-sm text-emerald-900" : "text-xs text-gray-500"
         }`}
       >
         {label}
       </p>
-      <p
-        className={`mt-1 font-bold ${
-          emphasized ? "text-5xl text-emerald-900" : "text-xl text-gray-950"
-        }`}
-      >
-        {value}
-      </p>
+      <p className={valueClassName}>{value}</p>
     </div>
   );
+}
+
+function getQuoteFieldValueClassName(value: string) {
+  const textSize = value.length > 14 ? "text-[17px]" : "text-[20px]";
+
+  return `mt-2 max-w-full whitespace-nowrap font-bold leading-tight tracking-normal text-gray-950 ${textSize}`;
 }
 
 function formatQuoteDate(date: Date): string {
@@ -182,30 +193,11 @@ function QuoteRemarks({ result }: QuoteRemarksProps) {
     <div className="mt-4 rounded-md border border-gray-300 bg-gray-50 p-3">
       <p className="text-[15px] font-bold">備註：</p>
       <div className="mt-1.5 grid gap-2 text-[12px] leading-tight text-gray-700">
-        <div className="grid grid-cols-2 gap-2">
-          <QuoteRemarkList
-            items={["文件審查", "基本認證審查", "基本檢測點數", "交通費"]}
-            marker="✓"
-            title="【本試算費用包含】"
-          />
-          <QuoteRemarkList
-            items={[
-              "期中複審費用",
-              "期末複審／空品複測費用",
-              "光環境複測費用",
-              "飲用水複測費用",
-              "額外檢測點費用",
-              "P-3室內空氣品質監測系統設備費用",
-            ]}
-            marker="✗"
-            title="【本試算費用不包含】"
-          />
-        </div>
         <div className="rounded-md border border-amber-300 bg-amber-50 px-2.5 py-2 text-amber-950">
-          <p className="font-bold">⚠ P-3 特別提醒</p>
-          <p>本認證費用不包含 P-3 室內空氣品質監測系統設備費用。</p>
-          <p>申請單位須另行採購符合規範之監測設備，並提供設備資訊及設備序號供認證單位備查。</p>
-          <p>設備費用依品牌及規格另計。</p>
+          <p className="font-bold">{airQualityMonitorNotice.title}</p>
+          {airQualityMonitorNotice.lines.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
         </div>
         <div className="rounded-md border border-gray-200 bg-white px-2.5 py-2">
           <p className="font-semibold">
@@ -234,25 +226,6 @@ function QuoteRemarks({ result }: QuoteRemarksProps) {
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-interface QuoteRemarkListProps {
-  items: string[];
-  marker: "✓" | "✗";
-  title: string;
-}
-
-function QuoteRemarkList({ items, marker, title }: QuoteRemarkListProps) {
-  return (
-    <div>
-      <p className="font-semibold">{title}</p>
-      {items.map((item) => (
-        <p key={item}>
-          {marker} {item}
-        </p>
-      ))}
     </div>
   );
 }

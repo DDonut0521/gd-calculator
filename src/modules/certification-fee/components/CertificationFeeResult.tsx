@@ -17,10 +17,12 @@ export function CertificationFeeResult({
 }: CertificationFeeResultProps) {
   return (
     <Panel>
-      <div className="grid gap-4 border-b border-gray-200 p-5 sm:grid-cols-[1fr_auto] sm:items-start">
-        <div>
-          <p className="text-sm font-medium text-gray-600">總費用</p>
-          <p className="mt-2 text-4xl font-semibold text-gray-950">
+      <div className="grid gap-4 border-b border-gray-200 p-5 sm:grid-cols-[1fr_auto] sm:items-center">
+        <div className="box-border flex h-[120px] flex-col justify-center overflow-hidden rounded-lg border border-emerald-700 bg-emerald-50 [padding:18px_24px]">
+          <p className="text-[14px] font-medium leading-[1.2] text-emerald-900 [margin:0_0_8px_0]">
+            總費用
+          </p>
+          <p className="block max-w-full whitespace-nowrap text-[48px] font-semibold leading-[1] text-emerald-950 [margin:0] [padding:0]">
             {formatCurrency(result.totalFee)}
           </p>
         </div>
@@ -59,9 +61,9 @@ interface SummaryItemProps {
 
 function SummaryItem({ amount, label }: SummaryItemProps) {
   return (
-    <div className="min-h-20 rounded-lg border border-gray-200 bg-gray-50 px-3 py-3">
-      <p className="text-xs font-medium text-gray-500">{label}</p>
-      <p className="mt-2 whitespace-nowrap text-lg font-semibold text-gray-950">
+    <div className="flex min-h-[100px] flex-col justify-center rounded-lg border border-gray-200 bg-gray-50 px-3 py-3">
+      <p className="text-xs font-medium leading-tight text-gray-500">{label}</p>
+      <p className="mt-2 max-w-full whitespace-nowrap text-lg font-semibold leading-tight text-gray-950">
         {formatCurrency(amount)}
       </p>
     </div>
