@@ -1,4 +1,4 @@
-function createQuoteFileName(date = new Date()): string {
+function createQuoteFileName(date: Date): string {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
@@ -25,7 +25,40 @@ async function waitForImages(element: HTMLElement): Promise<void> {
   );
 }
 
-export async function downloadQuotePdf(element: HTMLElement): Promise<void> {
+function createCanvasSlice(
+  canvas: HTMLCanvasElement,
+  sourceY: number,
+  sourceHeight: number,
+): HTMLCanvasElement {
+  const sliceCanvas = document.createElement("canvas");
+  const context = sliceCanvas.getContext("2d");
+
+  sliceCanvas.width = canvas.width;
+  sliceCanvas.height = sourceHeight;
+
+  if (!context) {
+    throw new Error("Unable to create PDF canvas context.");
+  }
+
+  context.drawImage(
+    canvas,
+    0,
+    sourceY,
+    canvas.width,
+    sourceHeight,
+    0,
+    0,
+    canvas.width,
+    sourceHeight,
+  );
+
+  return sliceCanvas;
+}
+
+export async function downloadQuotePdf(
+  element: HTMLElement,
+  quoteDate = new Date(),
+): Promise<void> {
   const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
     import("html2canvas"),
     import("jspdf"),
@@ -35,8 +68,10 @@ export async function downloadQuotePdf(element: HTMLElement): Promise<void> {
 
   const canvas = await html2canvas(element, {
     backgroundColor: "#ffffff",
-    scale: 2,
+    scale: 3,
     useCORS: true,
+    windowHeight: element.scrollHeight,
+    windowWidth: element.scrollWidth,
   });
   const imageData = canvas.toDataURL("image/png");
   const pdf = new jsPDF({
@@ -46,11 +81,53 @@ export async function downloadQuotePdf(element: HTMLElement): Promise<void> {
   });
   const pageWidth = pdf.internal.pageSize.getWidth();
   const pageHeight = pdf.internal.pageSize.getHeight();
-  const scale = Math.min(pageWidth / canvas.width, pageHeight / canvas.height);
-  const renderedWidth = canvas.width * scale;
-  const renderedHeight = canvas.height * scale;
-  const x = (pageWidth - renderedWidth) / 2;
+  const margins = {
+    bottom: 12,
+    left: 10,
+    right: 10,
+    top: 12,
+  };
+  const printableWidth = pageWidth - margins.left - margins.right;
+  const printableHeight = pageHeight - margins.top - margins.bottom;
+  const mmPerCanvasPixel = printableWidth / canvas.width;
+  const renderedHeight = canvas.height * mmPerCanvasPixel;
 
-  pdf.addImage(imageData, "PNG", x, 0, renderedWidth, renderedHeight);
-  pdf.save(createQuoteFileName());
+  if (renderedHeight <= printableHeight) {
+    pdf.addImage(
+      imageData,
+      "PNG",
+      margins.left,
+      margins.top,
+      printableWidth,
+      renderedHeight,
+    );
+  } else {
+    const pageCanvasHeight = Math.floor(printableHeight / mmPerCanvasPixel);
+    let sourceY = 0;
+    let pageIndex = 0;
+
+    while (sourceY < canvas.height) {
+      if (pageIndex > 0) {
+        pdf.addPage();
+      }
+
+      const sourceHeight = Math.min(pageCanvasHeight, canvas.height - sourceY);
+      const sliceCanvas = createCanvasSlice(canvas, sourceY, sourceHeight);
+      const sliceHeight = sourceHeight * mmPerCanvasPixel;
+
+      pdf.addImage(
+        sliceCanvas.toDataURL("image/png"),
+        "PNG",
+        margins.left,
+        margins.top,
+        printableWidth,
+        sliceHeight,
+      );
+
+      sourceY += sourceHeight;
+      pageIndex += 1;
+    }
+  }
+
+  pdf.save(createQuoteFileName(quoteDate));
 }

@@ -32,8 +32,8 @@ export function Sidebar({ activeModuleId, onSelectModule }: SidebarProps) {
               onClick={() => onSelectModule(module.id)}
               type="button"
             >
-              <span>{module.label}</span>
-              <span className="text-xs font-medium text-gray-500">
+              <span className="min-w-0 pr-2">{module.label}</span>
+              <span className="shrink-0 text-xs font-medium text-gray-500">
                 {isAvailable ? "啟用中" : "未啟用"}
               </span>
             </button>

@@ -132,7 +132,7 @@ export function calculateCertificationFee(
   if (extraAirQualityPoints > 0) {
     const airQualityItem = {
       amount: airQualityTestingFee,
-      formula: `${extraAirQualityPoints}點位 × ${formatCurrency(extraTestingFees.airQualityPerPoint)}`,
+      formula: `${extraAirQualityPoints}點 × 每新增1點 ${formatCurrency(extraTestingFees.airQualityPerPoint)}`,
       id: "extra-air-quality",
       label: "額外空品檢測費",
     };
@@ -147,7 +147,7 @@ export function calculateCertificationFee(
   if (extraLightInspectionPoints > 0) {
     const lightingItem = {
       amount: lightingTestingFee,
-      formula: `${extraLightInspectionPoints}點位 × ${formatCurrency(extraTestingFees.lightingPerPoint)}`,
+      formula: `${extraLightInspectionPoints}點 × 每新增1點 ${formatCurrency(extraTestingFees.lightingPerPoint)}`,
       id: "extra-lighting",
       label: "額外光環境檢測費",
     };

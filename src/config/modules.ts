@@ -1,5 +1,6 @@
 export type AppModuleId =
   | "certification-fee"
+  | "pdf-area-estimation"
   | "green-material"
   | "lpd"
   | "voc";
@@ -15,8 +16,13 @@ export interface AppModuleDefinition {
 export const appModules: AppModuleDefinition[] = [
   {
     id: "certification-fee",
-    label: "認證費用",
+    label: "GD綠裝修認證費用試算",
     status: "available",
+  },
+  {
+    id: "pdf-area-estimation",
+    label: "室內面積估算",
+    status: "planned",
   },
   {
     id: "green-material",
