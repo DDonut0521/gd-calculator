@@ -6,6 +6,7 @@ import {
   projectTypeOptions,
   siteCityOptions,
 } from "../data/certificationFeeRules";
+import { remittanceInfo } from "../data/certificationFeeRemarks";
 import type {
   CertificationFeeInput,
   CertificationProjectType,
@@ -173,9 +174,21 @@ export function CertificationFeeForm({
             }
             value={value.extraLightInspectionPoints}
           />
+          <RemittanceInfoCard />
         </Field>
       </div>
     </Panel>
+  );
+}
+
+function RemittanceInfoCard() {
+  return (
+    <div className="rounded-lg border border-emerald-100 bg-emerald-50 px-3 py-3 text-xs leading-relaxed text-emerald-950">
+      <p className="font-semibold">{remittanceInfo.title}</p>
+      <p className="mt-2">戶名：{remittanceInfo.accountHolder}</p>
+      <p>帳戶：{remittanceInfo.account}</p>
+      <p className="mt-2 font-medium">{remittanceInfo.note}</p>
+    </div>
   );
 }
 

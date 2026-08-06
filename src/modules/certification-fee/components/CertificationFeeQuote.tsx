@@ -1,6 +1,9 @@
 import { formatCurrency, formatQuantity } from "../../../lib/formatters";
 import { projectTypeOptions } from "../data/certificationFeeRules";
-import { airQualityMonitorNotice } from "../data/certificationFeeRemarks";
+import {
+  airQualityMonitorNotice,
+  remittanceInfo,
+} from "../data/certificationFeeRemarks";
 import type {
   CertificationFeeInput,
   CertificationFeeResult,
@@ -198,6 +201,12 @@ function QuoteRemarks({ result }: QuoteRemarksProps) {
           {airQualityMonitorNotice.lines.map((line) => (
             <p key={line}>{line}</p>
           ))}
+        </div>
+        <div className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-2 text-emerald-950">
+          <p className="font-bold">{remittanceInfo.title}</p>
+          <p>戶名：{remittanceInfo.accountHolder}</p>
+          <p>帳戶：{remittanceInfo.account}</p>
+          <p className="font-semibold">{remittanceInfo.note}</p>
         </div>
         <div className="rounded-md border border-gray-200 bg-white px-2.5 py-2">
           <p className="font-semibold">

@@ -6,3 +6,10 @@ export const airQualityMonitorNotice = {
     "設備費用依品牌及規格另計。",
   ],
 } as const;
+
+export const remittanceInfo = {
+  title: "匯款資訊",
+  accountHolder: "康築創意綠生活股份有限公司",
+  account: "彰化銀行(009) 東湖分行 5376-01-528118-00",
+  note: "＃請於申請時一次付清。",
+} as const;
